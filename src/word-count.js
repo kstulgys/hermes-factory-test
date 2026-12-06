@@ -2,7 +2,7 @@ import { createServer as createHttpServer } from 'node:http';
 
 export function createServer() {
   return createHttpServer((req, res) => {
-    const { pathname } = new URL(req.url, 'http://localhost');
+    const pathname = req.url.split('?')[0];
     if (req.method !== 'POST' || pathname !== '/') {
       res.statusCode = 404;
       res.end();

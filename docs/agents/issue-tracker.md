@@ -4,7 +4,7 @@ Tickets for this repo are cards on the Hermes Kanban board `hermes-factory-test`
 
 ## The spec
 
-A spec is the file `docs/specs/<slug>.md`, committed on the branch `spec/<slug>`. That branch is the spec's **integration branch**: every card starts from it and is merged into it, and one pull request takes it to the default branch. Glossary and ADR changes from the grilling are committed there too.
+A spec is the file `docs/specs/<slug>.md`, committed on the branch `spec/<slug>`. That branch is the spec's **integration branch**: every card starts from it and is merged into it, and one pull request takes it to the default branch. Glossary and ADR changes from the grilling are committed there too. After the spec template's other sections, the file has a section **Decisions made without asking**: one line for each minor decision that Matt took, with the reason.
 
 ## When a skill says "publish to the issue tracker"
 
@@ -18,7 +18,7 @@ A spec is the file `docs/specs/<slug>.md`, committed on the branch `spec/<slug>`
   | `tenant` | `spec/<slug>` |
   | `parents` | the ids of the cards that block this one |
   | `workspace_kind` | `worktree` |
-  | `skills` | `["implement"]` |
+  | `skills` | `["implement", "tdd"]` |
   | `max_runtime_seconds` | `3600` |
   | `body` | the ticket template of `to-tickets`, without "Blocked by". "Parent" is the path of the spec file |
 
@@ -34,7 +34,7 @@ Call `kanban_show` with the card id. The card's spec is the file that "Parent" n
 
 1. The dispatcher opens a worktree in the project's sandbox, on the branch `wt/<card id>`, which starts from the integration branch.
 2. The worker builds the ticket, reviews it, pushes the branch and calls `kanban_request_review`. It opens no pull request.
-3. Matt merges the branch into the integration branch and calls `kanban_complete`. So `done` means merged, and the cards it blocked start from code that has it.
+3. Matt merges the branch into the integration branch, calls `kanban_complete` and deletes the card's branch on GitHub. So `done` means merged, and the cards it blocked start from code that has it.
 
 A worker that cannot go on calls `kanban_block` with its question. Matt answers in a comment and unblocks the card. A card that blocks twice for the same reason goes to `triage`, and Matt replaces it.
 

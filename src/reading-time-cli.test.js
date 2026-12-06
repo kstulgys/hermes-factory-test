@@ -66,8 +66,8 @@ test('end to end: node on the command module with a real file', () => {
     const file = join(dir, 'text.txt');
     // 5 words with non-ASCII + 195 ASCII = 200 words, so 1 min. Misread as latin1,
     // the UTF-8 bytes of "à" (C3 A0) hold a no-break space that would split
-    // "voilà" and tip the count to 201 (2 min).
-    writeFileSync(file, `café naïve – Žalgiris voilà ${words(195)}`, 'utf8');
+    // the "!" off "voilà" and tip the count to 201 (2 min).
+    writeFileSync(file, `café naïve – Žalgiris voilà! ${words(195)}`, 'utf8');
     const script = fileURLToPath(new URL('./reading-time-cli.js', import.meta.url));
     const result = spawnSync(process.execPath, [script, file], { encoding: 'utf8' });
     assert.equal(result.stdout, '1 min read\n');

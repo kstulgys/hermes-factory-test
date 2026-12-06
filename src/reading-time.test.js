@@ -20,9 +20,19 @@ test('empty and whitespace-only text take 0 minutes', () => {
 test('any whitespace separates words the same way', () => {
   assert.equal(readingTime(`  \n${words(200)}\t\n  `), 1);
   assert.equal(readingTime(`${Array(201).fill('a').join(' \t\n ')}`), 2);
+});
+
+test('punctuation, hyphens and apostrophes stay part of the word', () => {
   assert.equal(readingTime(Array(200).fill("don't well-known").join(' ')), 2);
   assert.equal(readingTime("don't well-known", 2), 1);
   assert.equal(readingTime("don't well-known", 1), 2);
+});
+
+test('Markdown and code count as words like any other text', () => {
+  // 11 whitespace-separated pieces: # Title - item `x=1` ```js const a = 1; ```
+  const text = '# Title\n- item\n`x=1`\n```js\nconst a = 1;\n```';
+  assert.equal(readingTime(text, 11), 1);
+  assert.equal(readingTime(text, 10), 2);
 });
 
 test('honours a custom speed, including fractional', () => {

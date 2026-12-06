@@ -1,4 +1,4 @@
-export const DEFAULT_READING_SPEED = 200;
+const DEFAULT_READING_SPEED = 200;
 
 export function readingTime(text, readingSpeed = DEFAULT_READING_SPEED) {
   if (typeof text !== 'string') {
@@ -10,6 +10,6 @@ export function readingTime(text, readingSpeed = DEFAULT_READING_SPEED) {
   if (!Number.isFinite(readingSpeed) || readingSpeed <= 0) {
     throw new RangeError('readingSpeed must be positive and finite');
   }
-  const words = text.split(/\s+/).filter(Boolean).length;
-  return Math.ceil(words / readingSpeed);
+  const wordCount = text.split(/\s+/).filter(Boolean).length;
+  return Math.ceil(wordCount / readingSpeed);
 }

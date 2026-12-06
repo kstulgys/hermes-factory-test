@@ -15,3 +15,11 @@ readingTime(longText, 300);        // at 300 words per minute
 ```
 
 A non-string text or a non-number speed throws `TypeError`; a speed that is not positive and finite throws `RangeError`.
+
+### Command line
+
+```sh
+npm run reading-time -- notes.md   # prints e.g. "3 min read"
+```
+
+It takes exactly one file path, reads it as UTF-8 and uses the default reading speed of 200 words per minute. With no path or more than one it prints `usage: reading-time <file>` to stderr and exits 1; if the file can't be read it prints `reading-time: cannot read <file>: <reason>` to stderr and exits 1.

@@ -48,3 +48,7 @@ test('throws a RangeError when maxLength is not an integer of at least 1', () =>
     assert.throws(() => truncate('Hello', bad), { name: 'RangeError', message: /maxLength/ });
   }
 });
+
+test('leaves a text that fits unchanged even with surrounding whitespace', () => {
+  assert.equal(truncate('  hi  ', 10), '  hi  ');
+});

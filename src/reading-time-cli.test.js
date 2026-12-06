@@ -22,7 +22,10 @@ function call(args, readFile) {
 
 test('prints the reading time of one readable file', () => {
   const seen = [];
-  const r = call(['a.md'], (p) => (seen.push(p), words(201)));
+  const r = call(['a.md'], (p) => {
+    seen.push(p);
+    return words(201);
+  });
   assert.deepEqual(seen, ['a.md']);
   assert.deepEqual(r, { code: 0, out: ['2 min read'], err: [] });
 });

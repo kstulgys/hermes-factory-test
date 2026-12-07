@@ -30,7 +30,7 @@ One small function, `capitalize(text)`. It takes a string and returns the same s
 - Validation comes first: if `text` is not a string, throw `TypeError` with the message "text must be a string", the same text the other helpers use.
 - The first character is the first Unicode code point (what iterating over a string yields), not the first UTF-16 code unit and not the first grapheme cluster.
 - That code point is upper-cased with JavaScript's locale-independent upper casing (`String.prototype.toUpperCase`). It may become more than one character (`ß` becomes `SS`); that is accepted.
-- Everything after the first code point is returned unchanged. Nothing is lower-cased (decision 14, option 1, the recommended option).
+- Everything after the first code point is returned unchanged. Nothing is lower-cased: Karolis chose this when asked during the design (2026-12-07).
 - An empty string is returned as an empty string.
 - Worked examples:
   - `capitalize('hello')` → `'Hello'`; `capitalize('hello world')` → `'Hello world'`

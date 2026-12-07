@@ -25,3 +25,13 @@ npm run reading-time -- notes.md   # prints e.g. "3 min read"
 `npm run` prints its own banner lines before the output. To get only the one line, use `npm run -s reading-time -- notes.md` or run `node src/reading-time-cli.js notes.md` directly.
 
 It takes exactly one file path, reads it as UTF-8 and uses the default reading speed of 200 words per minute. With no path or more than one it prints `usage: reading-time <file>` to stderr and exits 1; if the file can't be read it prints `reading-time: cannot read <file>: <reason>` to stderr and exits 1.
+
+## Slugify command
+
+```sh
+npm run slugify -- "Some Title"   # prints "some-title"
+```
+
+`npm run` prints its own banner lines before the output. To get only the one line, use `npm run -s slugify -- "Some Title"` or run `node src/slugify-cli.js "Some Title"` directly.
+
+It takes exactly one argument and prints `slugify(argument)`, which is an empty line if the argument has nothing alphanumeric in it; the exit code is 0. With no argument or more than one it prints `usage: slugify <text>` to stderr and exits 1.

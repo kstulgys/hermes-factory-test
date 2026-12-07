@@ -40,7 +40,7 @@ A non-string text throws `TypeError`; a `maxLength` that is not an integer of at
 
 ## Slugify
 
-`slugify(text)` in `src/slugify.js` turns a text into a URL slug. It drops accents, lower-cases the text, replaces every run of other characters than `a-z` and `0-9` with one `-`, and trims `-` from both ends.
+`slugify(text)` in `src/slugify.js` turns a text into a URL slug. It drops accents, lower-cases the text, replaces every run of characters other than `a-z` and `0-9` with one `-`, and trims `-` from both ends.
 
 ```js
 import { slugify } from './src/slugify.js';
@@ -64,7 +64,7 @@ curl -X POST --data-binary 'one two  three' http://localhost:3000/   # {"words":
 
 ## camelCase
 
-`camelCase(text)` in `src/camel-case.js` writes a text's case words in camelCase: the first one lower-case, each next one with an upper-case first letter and the rest lower-case. A case word is a run of ASCII letters and digits; every other character separates them.
+`camelCase(text)` in `src/camel-case.js` writes a text's case words in camelCase: the first one lower-case, each next one with an upper-case first letter and the rest lower-case. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { camelCase } from './src/camel-case.js';
@@ -76,7 +76,7 @@ A non-string text throws `TypeError`.
 
 ## snakeCase
 
-`snakeCase(text)` in `src/snake-case.js` lower-cases a text's case words and joins them with `_`. A case word is a run of ASCII letters and digits; every other character separates them.
+`snakeCase(text)` in `src/snake-case.js` lower-cases a text's case words and joins them with `_`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { snakeCase } from './src/snake-case.js';
@@ -88,7 +88,7 @@ A non-string text throws `TypeError`.
 
 ## kebabCase
 
-`kebabCase(text)` in `src/kebab-case.js` lower-cases a text's case words and joins them with `-`. A case word is a run of ASCII letters and digits; every other character separates them.
+`kebabCase(text)` in `src/kebab-case.js` lower-cases a text's case words and joins them with `-`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { kebabCase } from './src/kebab-case.js';
@@ -112,7 +112,7 @@ A non-string text throws `TypeError`.
 
 ## capitalize
 
-`capitalize(text)` in `src/capitalize.js` upper-cases the first character of a text and leaves the rest exactly as it was; it does not lower-case it.
+`capitalize(text)` in `src/capitalize.js` upper-cases the first character of a text and leaves the rest exactly as it was: it does not lower-case the rest.
 
 ```js
 import { capitalize } from './src/capitalize.js';

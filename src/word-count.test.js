@@ -30,9 +30,60 @@ test('POST / with empty body answers 0', async () => {
   });
 });
 
-test('GET / answers 404', async () => {
+test('GET / answers an HTML page', async () => {
   await withServer(async (url) => {
-    assert.equal((await fetch(url)).status, 404);
+    const res = await fetch(url);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'text/html; charset=utf-8');
+  });
+});
+
+test('GET / page has a labelled text box, a Count words button and a result', async () => {
+  await withServer(async (url) => {
+    const html = await (await fetch(url)).text();
+    assert.match(html, /^<!doctype html>/i);
+    assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
+    assert.match(html, /<label for="text">/);
+    assert.match(html, /<textarea id="text"/);
+    assert.match(html, /<button[^>]*>\s*Count words\s*<\/button>/);
+    assert.match(html, /id="result"/);
+  });
+});
+
+test('GET / page is self-contained', async () => {
+  await withServer(async (url) => {
+    const html = await (await fetch(url)).text();
+    assert.doesNotMatch(html, /<script[^>]*\ssrc=/i);
+    assert.doesNotMatch(html, /<link[^>]*rel="?stylesheet/i);
+    assert.doesNotMatch(html, /https?:\/\//i);
+  });
+});
+
+test('GET / with a query answers the same page', async () => {
+  await withServer(async (url) => {
+    const page = await (await fetch(url)).text();
+    const res = await fetch(url + '?x=1');
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'text/html; charset=utf-8');
+    assert.equal(await res.text(), page);
+  });
+});
+
+test('GET on another path answers 404 with an empty body', async () => {
+  await withServer(async (url) => {
+    const res = await fetch(url + 'x');
+    assert.equal(res.status, 404);
+    assert.equal(await res.text(), '');
+  });
+});
+
+test('HEAD / and PUT / answer 404 with an empty body', async () => {
+  await withServer(async (url) => {
+    for (const method of ['HEAD', 'PUT']) {
+      const res = await fetch(url, { method });
+      assert.equal(res.status, 404, method);
+      assert.equal(await res.text(), '', method);
+    }
   });
 });
 

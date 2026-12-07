@@ -25,3 +25,13 @@ npm run reading-time -- notes.md   # prints e.g. "3 min read"
 `npm run` prints its own banner lines before the output. To get only the one line, use `npm run -s reading-time -- notes.md` or run `node src/reading-time-cli.js notes.md` directly.
 
 It takes exactly one file path, reads it as UTF-8 and uses the default reading speed of 200 words per minute. With no path or more than one it prints `usage: reading-time <file>` to stderr and exits 1; if the file can't be read it prints `reading-time: cannot read <file>: <reason>` to stderr and exits 1.
+
+## Truncate
+
+`truncate(text, maxLength)` in `src/truncate.js` shortens a text to at most `maxLength` characters. A text that fits comes back unchanged; otherwise it is cut and ends with "…" (U+2026), and the result, "…" included, is at most `maxLength` characters. Whitespace before the "…" is dropped. A non-string text throws `TypeError`; a `maxLength` that is not an integer of at least 1 throws `RangeError`.
+
+```js
+import { truncate } from './src/truncate.js';
+
+truncate('TRUNCATE TABLE users', 10);   // 'TRUNCATE…'
+```

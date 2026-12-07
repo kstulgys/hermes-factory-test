@@ -11,13 +11,12 @@ export function createServer() {
     const chunks = [];
     req.on('data', (c) => chunks.push(c));
     req.on('end', () => {
-      const body = Buffer.concat(chunks).toString('utf8');
-      const text = body.trim();
-      const words = text === '' ? 0 : text.split(/\s+/).length;
-      const lines =
-        body === ''
-          ? 0
-          : body.split(/\r\n|\r|\n/).length - (/[\r\n]$/.test(body) ? 1 : 0);
+      const text = Buffer.concat(chunks).toString('utf8');
+      const trimmed = text.trim();
+      const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+      // An empty last part means the text is empty or ends with a line break.
+      const parts = text.split(/\r\n|\r|\n/);
+      const lines = parts.at(-1) === '' ? parts.length - 1 : parts.length;
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ words, lines }));
     });

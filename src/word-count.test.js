@@ -14,7 +14,7 @@ async function withServer(fn) {
   }
 }
 
-async function count(url, body) {
+async function postText(url, body) {
   const res = await fetch(url, { method: 'POST', body });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'application/json');
@@ -23,7 +23,7 @@ async function count(url, body) {
 
 test('POST / counts words separated by white space', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'one two  three'), { words: 3, lines: 1 });
+    assert.deepEqual(await postText(url, 'one two  three'), { words: 3, lines: 1 });
   });
 });
 
@@ -36,61 +36,61 @@ test('POST / answers words first, then lines, for a one-line text', async () => 
 
 test('POST / with empty body answers 0 words and 0 lines', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, ''), { words: 0, lines: 0 });
+    assert.deepEqual(await postText(url, ''), { words: 0, lines: 0 });
   });
 });
 
 test('POST / counts each line that a line break ends', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'a\nb'), { words: 2, lines: 2 });
-    assert.deepEqual(await count(url, 'a\nb\nc'), { words: 3, lines: 3 });
+    assert.deepEqual(await postText(url, 'a\nb'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\nb\nc'), { words: 3, lines: 3 });
   });
 });
 
 test('POST / does not count a line after a line break at the end', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'a\nb\n'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\nb\n'), { words: 2, lines: 2 });
   });
 });
 
 test('POST / counts empty lines', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'a\n\nb'), { words: 2, lines: 3 });
-    assert.deepEqual(await count(url, '\n'), { words: 0, lines: 1 });
-    assert.deepEqual(await count(url, '\n\n'), { words: 0, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\n\nb'), { words: 2, lines: 3 });
+    assert.deepEqual(await postText(url, '\n'), { words: 0, lines: 1 });
+    assert.deepEqual(await postText(url, '\n\n'), { words: 0, lines: 2 });
   });
 });
 
-test('POST / counts lines of white space on the body as received', async () => {
+test('POST / counts lines that hold only whitespace, on the text as received', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, '   '), { words: 0, lines: 1 });
-    assert.deepEqual(await count(url, '\n  a  \n'), { words: 1, lines: 2 });
+    assert.deepEqual(await postText(url, '   '), { words: 0, lines: 1 });
+    assert.deepEqual(await postText(url, '\n  a  \n'), { words: 1, lines: 2 });
   });
 });
 
 test('POST / counts \\r\\n as one line break', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'a\r\nb\r\n'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\r\nb\r\n'), { words: 2, lines: 2 });
   });
 });
 
 test('POST / counts a lone \\r as a line break', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'a\rb'), { words: 2, lines: 2 });
-    assert.deepEqual(await count(url, 'a\rb\r'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\rb'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'a\rb\r'), { words: 2, lines: 2 });
   });
 });
 
 test('POST / reads the body as UTF-8', async () => {
   await withServer(async (url) => {
-    assert.deepEqual(await count(url, 'héllo\nwörld'), { words: 2, lines: 2 });
+    assert.deepEqual(await postText(url, 'héllo\nwörld'), { words: 2, lines: 2 });
   });
 });
 
 test('POST / does not count Unicode line separators as line breaks', async () => {
   await withServer(async (url) => {
     for (const separator of ['\u2028', '\u2029', '\u0085']) {
-      assert.equal((await count(url, `a${separator}b`)).lines, 1);
+      assert.equal((await postText(url, `a${separator}b`)).lines, 1);
     }
   });
 });

@@ -39,3 +39,9 @@ test('throws TypeError for non-string values', () => {
     assert.throws(() => lastWord(value), { name: 'TypeError', message: 'text must be a string' });
   }
 });
+
+test('keeps a possessive apostrophe, digits and ignores a trailing newline', () => {
+  assert.equal(lastWord("that's John's"), "John's");
+  assert.equal(lastWord('total 42'), '42');
+  assert.equal(lastWord('hello world\n'), 'world');
+});

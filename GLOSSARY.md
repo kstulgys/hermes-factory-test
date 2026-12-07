@@ -20,6 +20,10 @@ _Avoid_: Token, segment, part
 A way of writing a text's **case words** as one identifier: camelCase, snake_case or kebab-case.
 _Avoid_: Naming convention, casing
 
+**Vowel**:
+One of the ten ASCII characters `a`, `e`, `i`, `o`, `u`, `A`, `E`, `I`, `O`, `U`. `y` and letters with accents are not **vowels**.
+_Avoid_: Vowel letter, vocal
+
 **Reading speed**:
 How many **words** a reader gets through per minute. It is 200 unless the caller says otherwise.
 _Avoid_: WPM rate, reading rate

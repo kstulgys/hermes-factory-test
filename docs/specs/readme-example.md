@@ -6,7 +6,7 @@
 
 ## Solution
 
-Add one example of `truncate` to README.md, with the exact text `'TRUNCATE TABLE users'` as its input, and the output that the helper really returns. Place it in a new "Truncate" section after "Reading time" (see Open question). Docs only: no code change.
+Add one example of `truncate` to README.md, with the exact text `'TRUNCATE TABLE users'` as its input, and the output that the helper really returns. Place it in a new "Truncate" section after "Reading time". Docs only: no code change.
 
 ## User Stories
 
@@ -41,9 +41,9 @@ Add one example of `truncate` to README.md, with the exact text `'TRUNCATE TABLE
 - Examples of other helpers, and a table of contents.
 - Deleting any branch: Karolis keeps every old branch on GitHub.
 
-## Open question
+## Decided with Karolis
 
-- Where does the example go: a new "Truncate" section (recommended, used until Karolis answers) or a new "Examples" section for examples of any helper? Karolis has not decided yet. Moving it later is a small README edit.
+- The example goes in a new "Truncate" section, shaped like "Reading time", not in a general "Examples" section. (Karolis, 2026-12-07)
 
 ## Further Notes
 

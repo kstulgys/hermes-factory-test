@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "reading-time": "node src/reading-time-cli.js"
+    "reading-time": "node src/reading-time-cli.js",
+    "slugify": "node src/slugify-cli.js"
   }
 }

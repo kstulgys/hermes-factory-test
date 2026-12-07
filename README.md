@@ -37,3 +37,87 @@ truncate('TRUNCATE TABLE users', 10);   // 'TRUNCATE…'
 ```
 
 A non-string text throws `TypeError`; a `maxLength` that is not an integer of at least 1 throws `RangeError`.
+
+## Slugify
+
+`slugify(text)` in `src/slugify.js` turns a text into a URL slug. It drops accents, lower-cases the text, replaces every run of characters other than `a-z` and `0-9` with one `-`, and trims `-` from both ends.
+
+```js
+import { slugify } from './src/slugify.js';
+
+slugify('Café au lait');   // 'cafe-au-lait'
+```
+
+## Word count server
+
+`createServer()` in `src/word-count.js` returns a Node `http.Server` that answers `POST /` with the JSON `{ "words": <n> }`, where `n` is the number of words (runs of non-whitespace) in the request body. Any other method or path gets a 404.
+
+```js
+import { createServer } from './src/word-count.js';
+
+createServer().listen(3000);
+```
+
+```sh
+curl -X POST --data-binary 'one two  three' http://localhost:3000/   # {"words":3}
+```
+
+## camelCase
+
+`camelCase(text)` in `src/camel-case.js` writes a text's case words in camelCase: the first one lower-case, each next one with an upper-case first letter and the rest lower-case. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+
+```js
+import { camelCase } from './src/camel-case.js';
+
+camelCase('Hello World');   // 'helloWorld'
+```
+
+A non-string text throws `TypeError`.
+
+## snakeCase
+
+`snakeCase(text)` in `src/snake-case.js` lower-cases a text's case words and joins them with `_`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+
+```js
+import { snakeCase } from './src/snake-case.js';
+
+snakeCase('Hello World');   // 'hello_world'
+```
+
+A non-string text throws `TypeError`.
+
+## kebabCase
+
+`kebabCase(text)` in `src/kebab-case.js` lower-cases a text's case words and joins them with `-`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+
+```js
+import { kebabCase } from './src/kebab-case.js';
+
+kebabCase('Hello World');   // 'hello-world'
+```
+
+A non-string text throws `TypeError`.
+
+## countVowels
+
+`countVowels(text)` in `src/count-vowels.js` returns how many vowels a text has. Only `a e i o u` and their capitals count; `y` and letters with accents do not.
+
+```js
+import { countVowels } from './src/count-vowels.js';
+
+countVowels('hello');   // 2
+```
+
+A non-string text throws `TypeError`.
+
+## capitalize
+
+`capitalize(text)` in `src/capitalize.js` upper-cases the first character of a text and leaves the rest exactly as it was: it does not lower-case the rest.
+
+```js
+import { capitalize } from './src/capitalize.js';
+
+capitalize('hELLO wORLD');   // 'HELLO wORLD'
+```
+
+A non-string text throws `TypeError`.

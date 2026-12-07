@@ -3,6 +3,6 @@ export function isPalindrome(text) {
     throw new TypeError('text must be a string');
   }
   const lettersAndDigits = text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  // [...x] splits by code point, not UTF-16 unit
+  // spread splits by code point, not UTF-16 unit
   return lettersAndDigits === [...lettersAndDigits].reverse().join('');
 }

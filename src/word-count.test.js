@@ -30,6 +30,7 @@ test('POST / counts words separated by white space', async () => {
 test('POST / answers words first, then lines, for a one-line text', async () => {
   await withServer(async (url) => {
     const res = await fetch(url, { method: 'POST', body: 'one two' });
+    assert.equal(res.status, 200);
     assert.equal(await res.text(), '{"words":2,"lines":1}');
   });
 });

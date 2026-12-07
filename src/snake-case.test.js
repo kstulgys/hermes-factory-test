@@ -30,7 +30,7 @@ test('text without words gives an empty string', () => {
 });
 
 test('a non-string argument throws a TypeError naming text', () => {
-  for (const value of [42, undefined, ['a']]) {
+  for (const value of [42, undefined, null, ["a"]]) {
     assert.throws(() => snakeCase(value), { name: 'TypeError', message: /text/ });
   }
 });

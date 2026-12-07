@@ -28,10 +28,12 @@ It takes exactly one file path, reads it as UTF-8 and uses the default reading s
 
 ## Truncate
 
-`truncate(text, maxLength)` in `src/truncate.js` shortens a text to at most `maxLength` characters. A text that fits comes back unchanged; otherwise it is cut and ends with "…" (U+2026), and the result, "…" included, is at most `maxLength` characters. Whitespace before the "…" is dropped. A non-string text throws `TypeError`; a `maxLength` that is not an integer of at least 1 throws `RangeError`.
+`truncate(text, maxLength)` in `src/truncate.js` shortens a text to at most `maxLength` characters (Unicode code points, so an emoji counts as one). A text that fits comes back unchanged; otherwise it is cut and ends with "…" (U+2026), which counts toward the limit. Whitespace before the "…" is dropped.
 
 ```js
 import { truncate } from './src/truncate.js';
 
 truncate('TRUNCATE TABLE users', 10);   // 'TRUNCATE…'
 ```
+
+A non-string text throws `TypeError`; a `maxLength` that is not an integer of at least 1 throws `RangeError`.

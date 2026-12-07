@@ -1,5 +1,6 @@
 export function slugify(text) {
   return text
+    // split é into e + accent mark, then drop the marks
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()

@@ -17,3 +17,19 @@ test('collapses runs of non-alphanumerics into one hyphen', () => {
 test('returns an empty string when nothing alphanumeric remains', () => {
   assert.equal(slugify('!!!'), '');
 });
+
+test('turns accented letters into their plain letter', () => {
+  assert.equal(slugify('Café au lait'), 'cafe-au-lait');
+});
+
+test('handles upper-case accented letters', () => {
+  assert.equal(slugify('ÉCOLE Señor'), 'ecole-senor');
+});
+
+test('handles several accents in one text', () => {
+  assert.equal(slugify('crème brûlée'), 'creme-brulee');
+});
+
+test('gives the same result for decomposed (NFD) text', () => {
+  assert.equal(slugify('Cafe\u0301'), 'cafe');
+});

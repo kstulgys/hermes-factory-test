@@ -24,6 +24,10 @@ _Avoid_: Naming convention, casing
 One of the ten ASCII characters `a`, `e`, `i`, `o`, `u`, `A`, `E`, `I`, `O`, `U`. `y` and letters with accents are not **vowels**.
 _Avoid_: Vowel letter, vocal
 
+**Palindrome**:
+A text whose letters and digits read the same forwards and backwards, when case is ignored. Letters and digits outside ASCII count. Spaces, punctuation and every other character are ignored. A text with no letters or digits is a **palindrome**.
+_Avoid_: Mirror text, reversible string
+
 **Reading speed**:
 How many **words** a reader gets through per minute. It is 200 unless the caller says otherwise.
 _Avoid_: WPM rate, reading rate

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { isPalindrome } from './is-palindrome.js';
 
 test('throws TypeError for non-string values', () => {
-  for (const value of [42, null, undefined, {}, []]) {
+  for (const value of [42, true, null, undefined, {}, []]) {
     assert.throws(() => isPalindrome(value), { name: 'TypeError', message: 'text must be a string' });
   }
 });

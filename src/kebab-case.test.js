@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kebabCase } from './kebab-case.js';
 
-test('lowercases words and joins them with hyphens', () => {
+test('lowercases case words and joins them with hyphens', () => {
   assert.equal(kebabCase('Hello World'), 'hello-world');
 });
 

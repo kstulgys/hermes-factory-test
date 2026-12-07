@@ -36,3 +36,15 @@ test('end to end: node on the command module with one argument', () => {
   assert.equal(result.stdout, 'some-title\n');
   assert.equal(result.status, 0);
 });
+
+test('importing the module does not run it', () => {
+  const url = new URL('./slugify-cli.js', import.meta.url).href;
+  const result = spawnSync(
+    process.execPath,
+    ['--input-type=module', '-e', `await import(${JSON.stringify(url)})`],
+    { encoding: 'utf8' },
+  );
+  assert.equal(result.stdout, '');
+  assert.equal(result.stderr, '');
+  assert.equal(result.status, 0);
+});

@@ -1,9 +1,13 @@
+function capitalize(word) {
+  return word[0].toUpperCase() + word.slice(1).toLowerCase();
+}
+
 export function camelCase(text) {
   if (typeof text !== 'string') {
     throw new TypeError('text must be a string');
   }
   const words = text.match(/[A-Za-z0-9]+/g) ?? [];
   return words
-    .map((w, i) => (i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()))
+    .map((word, index) => (index === 0 ? word.toLowerCase() : capitalize(word)))
     .join('');
 }

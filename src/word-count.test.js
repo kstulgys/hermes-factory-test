@@ -71,19 +71,20 @@ test('GET / with a query answers the same page', async () => {
 
 test('GET on another path answers 404 with an empty body', async () => {
   await withServer(async (url) => {
-    const res = await fetch(url + 'x');
-    assert.equal(res.status, 404);
-    assert.equal(await res.text(), '');
+    for (const path of ['x', 'index.html']) {
+      const res = await fetch(url + path);
+      assert.equal(res.status, 404, path);
+      assert.equal(await res.text(), '', path);
+    }
   });
 });
 
 test('HEAD / and PUT / answer 404 with an empty body', async () => {
   await withServer(async (url) => {
-    for (const method of ['HEAD', 'PUT']) {
-      const res = await fetch(url, { method });
-      assert.equal(res.status, 404, method);
-      assert.equal(await res.text(), '', method);
-    }
+    assert.equal((await fetch(url, { method: 'HEAD' })).status, 404);
+    const res = await fetch(url, { method: 'PUT' });
+    assert.equal(res.status, 404);
+    assert.equal(await res.text(), '');
   });
 });
 

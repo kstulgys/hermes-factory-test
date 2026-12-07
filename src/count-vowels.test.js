@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { countVowels } from './count-vowels.js';
 
 test('throws TypeError for non-string values', () => {
-  for (const v of [42, null, undefined]) {
-    assert.throws(() => countVowels(v), { name: 'TypeError', message: 'text must be a string' });
+  for (const value of [42, null, undefined, {}, [], true]) {
+    assert.throws(() => countVowels(value), { name: 'TypeError', message: 'text must be a string' });
   }
 });
 
@@ -44,4 +44,5 @@ test('returns 0 for empty input', () => {
 
 test('returns 0 when there are no vowels', () => {
   assert.equal(countVowels('xyz'), 0);
+  assert.equal(countVowels('!!!'), 0);
 });

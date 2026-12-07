@@ -41,7 +41,7 @@ Lines are counted as a text editor shows them: a line break ends a line, and tex
   - `'   '` → `{"words": 0, "lines": 1}`
   - `'a\r\nb\r\n'` → `{"words": 2, "lines": 2}`; `'a\rb'` → `{"words": 2, "lines": 2}`
   - `'\n  a  \n'` → `{"words": 1, "lines": 2}`
-- The line-counting rule is decision 16 to Karolis, taken on its recommended option ("like a text editor") until they answer.
+- The line-counting rule ("like a text editor") is what Karolis chose in decision 16 (2026-12-07).
 - 404 for any other method or path stays as it is.
 
 ## Testing Decisions

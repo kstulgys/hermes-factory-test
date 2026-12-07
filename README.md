@@ -64,7 +64,7 @@ curl -X POST --data-binary 'one two  three' http://localhost:3000/   # {"words":
 
 ## camelCase
 
-`camelCase(text)` in `src/camel-case.js` writes a text's case words in camelCase: the first one lower-case, each next one with an upper-case first letter and the rest lower-case. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+`camelCase(text)` in `src/camel-case.js` writes a text's case words in camelCase: the first one lower-case, each next one with an upper-case first character and the rest lower-case. A case word is a maximal run of ASCII letters and ASCII digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { camelCase } from './src/camel-case.js';
@@ -76,7 +76,7 @@ A non-string text throws `TypeError`.
 
 ## snakeCase
 
-`snakeCase(text)` in `src/snake-case.js` lower-cases a text's case words and joins them with `_`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+`snakeCase(text)` in `src/snake-case.js` lower-cases a text's case words and joins them with `_`. A case word is a maximal run of ASCII letters and ASCII digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { snakeCase } from './src/snake-case.js';
@@ -88,7 +88,7 @@ A non-string text throws `TypeError`.
 
 ## kebabCase
 
-`kebabCase(text)` in `src/kebab-case.js` lower-cases a text's case words and joins them with `-`. A case word is a run of ASCII letters and digits; every other character separates them, and a change of letter case never does.
+`kebabCase(text)` in `src/kebab-case.js` lower-cases a text's case words and joins them with `-`. A case word is a maximal run of ASCII letters and ASCII digits; every other character separates them, and a change of letter case never does.
 
 ```js
 import { kebabCase } from './src/kebab-case.js';
@@ -100,7 +100,7 @@ A non-string text throws `TypeError`.
 
 ## countVowels
 
-`countVowels(text)` in `src/count-vowels.js` returns how many vowels a text has. Only `a e i o u` and their capitals count; `y` and letters with accents do not.
+`countVowels(text)` in `src/count-vowels.js` returns how many vowels a text has. Only `a e i o u` and their capitals count; `y` and accented letters such as a precomposed `é` do not, and there is no Unicode normalisation, so an `e` followed by a combining accent still counts.
 
 ```js
 import { countVowels } from './src/count-vowels.js';

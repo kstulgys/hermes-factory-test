@@ -52,7 +52,7 @@ Both commands take exactly one argument. Without one, they print a usage line to
 
 ## Implementation Decisions
 
-- **Initials**: for each **word** of the text, take the first character that is a Unicode letter (`\p{L}`), skipping anything before it in that word, and upper-case it with the standard, locale-independent upper-casing. A word with no letter adds nothing. Join the results with no separator, in the order of the words.
+- **Initials**: for each **word** of the text, take the first character that is a Unicode letter (`\p{L}`), together with any combining marks (`\p{M}`) that directly follow it, skipping anything before it in that word, and upper-case it with the standard, locale-independent upper-casing. A word with no letter adds nothing. Join the results with no separator, in the order of the words.
 - **Initials module**: a new ES module next to `slugify`, exporting `initials(text)`. It is pure, with no I/O and no dependencies. A non-string text throws `TypeError`.
 - **`slugify` is not changed.**
 - **Command modules**: one new ES module per command, each built like the reading-time command module. Each exports `run(args, { stdout, stderr })` and returns the exit code. `args` are the command-line arguments after the script path. `stdout` and `stderr` take whole lines. `run` must not touch `process` itself. When the module runs as the main script, it calls `run` with `process.argv.slice(2)` and the real streams, and sets `process.exitCode` to the result. Importing the module for tests must not run it.
@@ -93,7 +93,8 @@ Both commands take exactly one argument. Without one, they print a usage line to
 - **Usage lines are `usage: slugify <text>` and `usage: initials <text>`.** They follow the reading-time command's form.
 - **An initial is the first letter of a word, skipping leading punctuation and digits; a word with no letter adds nothing.** Without this, `(Ada)` would give `(` and `42` would give `4`.
 - **Hyphens and apostrophes stay inside a word (`Jean-Luc` → `J`).** This follows the glossary's **word**.
-- **Upper-casing is standard and locale-independent.** This keeps the function pure and predictable.
+- **Upper-casing is standard and locale-independent.** This keeps the function pure and predictable. A letter such as `ß` therefore becomes `SS`, which is accepted.
+- **An initial keeps the combining marks that follow its letter (`E` + U+0301 gives `E` + U+0301, not a bare `E`).** The text is not normalized. Without this, an accent typed as a separate mark would be lost. This was found in the code review.
 - **`initials` throws `TypeError` for a non-string.** This matches `readingTime`.
 - **The command modules use the same `run(args, { stdout, stderr })` shape as the reading-time command.** It is the existing seam, and it is tested the same way.
 - **There is no shared helper.** A shared helper would need a shared first card, and Karolis asked for none.

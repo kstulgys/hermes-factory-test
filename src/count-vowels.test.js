@@ -34,6 +34,10 @@ test('does not count accented vowels', () => {
   assert.equal(countVowels('café'), 1);
 });
 
+test('counts the e of a decomposed é (no Unicode normalisation)', () => {
+  assert.equal(countVowels('cafe\u0301'), 2);
+});
+
 test('ignores digits, whitespace and punctuation', () => {
   assert.equal(countVowels('Hi, you! 123'), 3);
 });

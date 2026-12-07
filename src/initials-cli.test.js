@@ -34,7 +34,7 @@ test('with no argument or two, prints usage to stderr and returns 1', () => {
 
 test('end to end: node prints the initials and exits 0', () => {
   const script = fileURLToPath(new URL('./initials-cli.js', import.meta.url));
-  const result = spawnSync('node', [script, 'Ada King Lovelace'], {
+  const result = spawnSync(process.execPath, [script, 'Ada King Lovelace'], {
     encoding: 'utf8',
   });
   assert.equal(result.stdout, 'AKL\n');
@@ -44,7 +44,7 @@ test('end to end: node prints the initials and exits 0', () => {
 test('importing the module does not run it', () => {
   const url = new URL('./initials-cli.js', import.meta.url).href;
   const result = spawnSync(
-    'node',
+    process.execPath,
     ['--input-type=module', '-e', `await import(${JSON.stringify(url)})`],
     { encoding: 'utf8' },
   );

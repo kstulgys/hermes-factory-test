@@ -45,7 +45,7 @@ initials('Ada King Lovelace');  // 'AKL'
 initials('(Ada) Lovelace');     // 'AL'
 ```
 
-It takes the first letter of each word (a run of non-whitespace characters), skipping leading punctuation or digits, and upper-cases it. A word with no letter adds nothing. A non-string throws `TypeError`.
+It takes the first letter of each word (a run of non-whitespace characters) together with any combining marks that directly follow it, skipping leading punctuation or digits, and upper-cases it. A word with no letter adds nothing. A non-string throws `TypeError`.
 
 ### Command line
 
@@ -53,4 +53,6 @@ It takes the first letter of each word (a run of non-whitespace characters), ski
 npm run -s initials -- "Ada King Lovelace"   # prints AKL
 ```
 
-It takes exactly one argument. With none or more than one it prints `usage: initials <text>` to stderr and exits 1.
+`npm run` prints its own banner lines before the output. To get only the one line, use `npm run -s initials -- "Ada King Lovelace"` or run `node src/initials-cli.js "Ada King Lovelace"` directly.
+
+It takes exactly one argument and prints `initials(argument)`, which is an empty line if the argument has no letters; the exit code is 0. With no argument or more than one it prints `usage: initials <text>` to stderr and exits 1.

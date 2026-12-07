@@ -39,3 +39,11 @@ test('a non-string throws TypeError', () => {
 test('a string-like object is not accepted', () => {
   assert.throws(() => initials({ split: () => ['a'] }), TypeError);
 });
+
+test('an initial keeps combining marks that follow the letter', () => {
+  assert.equal(initials('E\u0301mile Zola'), 'E\u0301Z');
+});
+
+test('a leading digit is skipped', () => {
+  assert.equal(initials('2Ada Lovelace'), 'AL');
+});

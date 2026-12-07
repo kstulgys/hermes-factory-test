@@ -4,6 +4,6 @@ export function initials(text) {
   }
   return text
     .split(/\s+/)
-    .map((word) => word.match(/\p{L}/u)?.[0].toUpperCase() ?? '')
+    .map((word) => word.match(/\p{L}\p{M}*/u)?.[0].toUpperCase() ?? '')
     .join('');
 }

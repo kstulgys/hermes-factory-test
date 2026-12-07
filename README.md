@@ -35,3 +35,22 @@ npm run slugify -- "Some Title"   # prints "some-title"
 `npm run` prints its own banner lines before the output. To get only the one line, use `npm run -s slugify -- "Some Title"` or run `node src/slugify-cli.js "Some Title"` directly.
 
 It takes exactly one argument and prints `slugify(argument)`, which is an empty line if the argument has nothing alphanumeric in it; the exit code is 0. With no argument or more than one it prints `usage: slugify <text>` to stderr and exits 1.
+
+## Initials
+
+```js
+import { initials } from './src/initials.js';
+
+initials('Ada King Lovelace');  // 'AKL'
+initials('(Ada) Lovelace');     // 'AL'
+```
+
+It takes the first letter of each word (a run of non-whitespace characters), skipping leading punctuation or digits, and upper-cases it. A word with no letter adds nothing. A non-string throws `TypeError`.
+
+### Command line
+
+```sh
+npm run -s initials -- "Ada King Lovelace"   # prints AKL
+```
+
+It takes exactly one argument. With none or more than one it prints `usage: initials <text>` to stderr and exits 1.

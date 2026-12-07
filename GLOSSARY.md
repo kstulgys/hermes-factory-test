@@ -12,6 +12,10 @@ _Avoid_: Read time, reading duration, time to read
 A run of non-whitespace characters in a text. Punctuation, hyphens and apostrophes stay part of the word they touch.
 _Avoid_: Token, term
 
+**Line**:
+A part of a text that a line break ends, or the part after the last line break when it is not empty. A line break is `\n`, `\r\n` or a lone `\r`. A line may be empty or hold only whitespace; an empty text has no **lines**.
+_Avoid_: Row, line break count
+
 **Case word**:
 A maximal run of ASCII letters and ASCII digits in a text. Every other character separates **case words**, and a change of letter case never does. Not the same as a **word**.
 _Avoid_: Token, segment, part

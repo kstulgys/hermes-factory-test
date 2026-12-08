@@ -1,5 +1,7 @@
 # hermes-factory-test
 
+> This repository is a test project for the factory.
+
 A throwaway repository for testing pull requests from a Hermes software factory. It has one workflow, and its `check` job must pass before a change can merge into `main`.
 
 ## Reading time

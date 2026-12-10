@@ -30,7 +30,7 @@ _Avoid_: Vowel letter, vocal
 
 **Range**:
 All numbers from a min to a max, with both bounds included. The min is never greater than the max; when they are equal, the **range** holds one number.
-_Avoid_: Interval, bounds, limits
+_Avoid_: Interval, limits (a bound is the min or the max on its own, not the **range**)
 
 **Reading speed**:
 How many **words** a reader gets through per minute. It is 200 unless the caller says otherwise.

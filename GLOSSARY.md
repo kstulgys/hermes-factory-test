@@ -28,6 +28,10 @@ _Avoid_: Naming convention, casing
 One of the ten ASCII characters `a`, `e`, `i`, `o`, `u`, `A`, `E`, `I`, `O`, `U`. `y` and letters with accents are not **vowels**.
 _Avoid_: Vowel letter, vocal
 
+**Range**:
+All numbers from a min to a max, with both bounds included. The min is never greater than the max; when they are equal, the **range** holds one number.
+_Avoid_: Interval, limits (a bound is the min or the max on its own, not the **range**)
+
 **Reading speed**:
 How many **words** a reader gets through per minute. It is 200 unless the caller says otherwise.
 _Avoid_: WPM rate, reading rate
